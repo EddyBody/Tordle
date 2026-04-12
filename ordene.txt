@@ -56,7 +56,6 @@ baser
 beger
 beite
 bevis
-blader
 blikk
 blokk
 bluse
