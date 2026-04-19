@@ -229,7 +229,7 @@ over = st.container(height=50,border=False,gap="xxsmall")
 st.title("TORDLE")
 st.subheader("Torhilds egen Wordle/Ordle variant.")
 nr = 0
-resultat = st.container(height=600,gap="xxsmall")
+resultat = st.container(height=450,gap="xxsmall")
 for tekst in st.session_state.svarene:
     resultat.write(tekst,unsafe_allow_html=True )
 
