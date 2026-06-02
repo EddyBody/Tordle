@@ -2,14 +2,16 @@ import streamlit as st
 from PIL import Image  # Import Image from Pillow
 import streamlit.components.v1 as components
 import random
+from supabase import create_client
 
 #Før første gang kjøring, husk :
 #pip install streamlit
 #pip install st-annotated-text
+# pip install supabase
 
 #Før hver kjøring husk
-#cd streamlit_test
-#streamlit_test\scripts\activate
+#cd Tordle
+#tordle\scripts\activate 
 #streamlit run tordle.py
 
 #globale variabler
@@ -136,6 +138,16 @@ def finnettord(dagensord):
     lagre_fil(file_path,ordlisten)
     lagre_fil(skrivefil_path,brukteord)
     st.session_state.dagensord = dagensord
+    url = "https://sijvldeojhudmoxcnhnp.supabase.co"
+    key = "sb_publishable_KqsH-SDei006sCtyLdkgCw_o8MAytNC"
+    supabase = create_client(url, key)
+    tekst = ' Oppprettet nytt ord : ' + dagensord
+    result = supabase.table("app_log").insert({
+        "source": "Tordle på internett",
+        "user_name": "Torhild",
+        "level": "Nytt ord generert",
+        "message": tekst
+    }).execute()
     
 
 def restarte():
@@ -229,7 +241,7 @@ over = st.container(height=50,border=False,gap="xxsmall")
 st.title("TORDLE")
 st.subheader("Torhilds egen Wordle/Ordle variant.")
 nr = 0
-resultat = st.container(height=450,gap="xxsmall")
+resultat = st.container(height=600,gap="xxsmall")
 for tekst in st.session_state.svarene:
     resultat.write(tekst,unsafe_allow_html=True )
 
